@@ -18,19 +18,19 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    
+
     # Third party apps
     'rest_framework',
     'corsheaders',
     'django_filters',
     'django_celery_beat',
-    
+
     # JWT
     'rest_framework_simplejwt',
-    
+
     # API Documentation
     'drf_spectacular',
-    
+
     # Local apps
     'users.apps.UsersConfig',
     'habits.apps.HabitsConfig',

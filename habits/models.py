@@ -3,6 +3,7 @@ from django.core.validators import MinValueValidator, MaxValueValidator
 from django.conf import settings
 from django.core.exceptions import ValidationError
 
+
 class Habit(models.Model):
     PERIOD_CHOICES = [
         (1, 'Ежедневно'),
@@ -13,7 +14,7 @@ class Habit(models.Model):
         (6, 'Раз в 6 дней'),
         (7, 'Раз в неделю'),
     ]
-    
+
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -71,20 +72,20 @@ class Habit(models.Model):
         auto_now=True,
         verbose_name='Дата обновления'
     )
-    
     class Meta:
         verbose_name = 'Привычка'
         verbose_name_plural = 'Привычки'
         ordering = ['-created_at']
-        
+
     def __str__(self):
         return f"{self.action} в {self.time}"
-    
+
     def clean(self):
         if self.related_habit and self.reward:
             raise ValidationError(
                 'Нельзя одновременно указать связанную привычку и вознаграждение'
             )
+
         if self.is_pleasant:
             if self.reward:
                 raise ValidationError(
@@ -94,12 +95,12 @@ class Habit(models.Model):
                 raise ValidationError(
                     'У приятной привычки не может быть связанной привычки'
                 )
-        
+
         if self.related_habit and not self.related_habit.is_pleasant:
             raise ValidationError(
                 'Связанная привычка должна быть приятной'
             )
-    
+
     def save(self, *args, **kwargs):
         self.full_clean()
         super().save(*args, **kwargs)
