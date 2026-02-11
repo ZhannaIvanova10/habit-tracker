@@ -1,0 +1,17 @@
+# Virtual Environment
+venv/
+.env
+*.pyc
+__pycache__/
+*.log
+db.sqlite3
+media/
+staticfiles/
+.idea/
+.vscode/
+*.db
+*.sqlite3
+.pytest_cache/
+.coverage
+htmlcov/
+celerybeat-schedule/
