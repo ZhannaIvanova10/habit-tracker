@@ -28,6 +28,7 @@ class UserModelTest(TestCase):
         self.assertTrue(admin.is_superuser)
         self.assertTrue(admin.is_staff)
 
+
 class UserAPITest(APITestCase):
     def test_register_user(self):
         """Тест регистрации пользователя"""

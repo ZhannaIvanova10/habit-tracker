@@ -26,6 +26,8 @@ class TelegramConnectView(generics.GenericAPIView):
             'status': 'success',
             'message': 'Telegram аккаунт успешно подключен'
         }, status=status.HTTP_200_OK)
+
+
 class TelegramDisconnectView(generics.GenericAPIView):
     serializer_class = EmptySerializer
     permission_classes = [IsAuthenticated]

@@ -36,6 +36,8 @@ def send_habit_reminders():
     except Exception as e:
         logger.error(f"Error in send_habit_reminders: {e}")
         return f"Error: {e}"
+
+
 @shared_task
 def test_telegram_connection():
     """Тестовая задача для проверки связи с Telegram"""

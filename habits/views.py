@@ -46,6 +46,8 @@ class HabitListCreateView(generics.ListCreateAPIView):
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
+
+
 @extend_schema_view(
     get=extend_schema(description="Получить детали привычки"),
     put=extend_schema(description="Полностью обновить привычку"),

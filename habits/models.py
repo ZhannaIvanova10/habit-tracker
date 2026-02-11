@@ -72,6 +72,7 @@ class Habit(models.Model):
         auto_now=True,
         verbose_name='Дата обновления'
     )
+
     class Meta:
         verbose_name = 'Привычка'
         verbose_name_plural = 'Привычки'
